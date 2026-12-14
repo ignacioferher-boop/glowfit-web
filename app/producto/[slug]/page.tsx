@@ -97,7 +97,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {!isPack && product.short_description && <div className="rich product-short" dangerouslySetInnerHTML={{ __html: cleanHtml(product.short_description) }} />}
 
           <AddToCart product={product} withQty />
-          <TrustBar variant="list" />
+          <TrustBar variant="list" digital={isDigital(product.slug)} />
 
           <div className="product-details">
             {longDesc && (
@@ -110,14 +110,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <summary>Envíos y entregas</summary>
               <p>Enviamos a toda España en {SHIPPING.minDays}–{SHIPPING.maxDays} días laborables. El envío cuesta <Price cents={SHIPPING.standardCents} />{SHIPPING.freeFromCents > 0 && <> y es gratis a partir de <Price cents={SHIPPING.freeFromCents} /></>}. <a href="/envios-y-entregas/">Más información</a></p>
             </details>}
-            <details>
+            {isDigital(product.slug) ? <details>
+              <summary>Devoluciones</summary>
+              <p>Es contenido digital que recibes al momento: al pagar aceptas su entrega inmediata y, una vez entregado, no se puede devolver. Si tienes cualquier problema para abrirlo, escríbenos y te ayudamos.</p>
+            </details> : <details>
               <summary>Devoluciones</summary>
               <p>Tienes 14 días desde que lo recibes para devolver productos precintados y sin abrir. <a href="/reembolso_devoluciones/">Ver cómo devolver</a></p>
-            </details>
-            <details>
+            </details>}
+            {!isDigital(product.slug) && <details>
               <summary>Uso responsable</summary>
               <p>Complemento alimenticio. No sustituye una dieta variada y equilibrada ni un estilo de vida saludable. No superes la dosis diaria recomendada y mantenlo fuera del alcance de los niños. Revisa ingredientes y alérgenos en las imágenes del producto.</p>
-            </details>
+            </details>}
           </div>
         </div>
       </div>
