@@ -11,8 +11,11 @@ const Icon = ({ d }: { d: React.ReactNode }) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
 );
 
-export default function TrustBar({ variant = 'row' }: { variant?: 'row' | 'list' }) {
-  const items: { i: React.ReactNode; t: React.ReactNode; s: string }[] = [
+export default function TrustBar({ variant = 'row', digital = false }: { variant?: 'row' | 'list'; digital?: boolean }) {
+  const items: { i: React.ReactNode; t: React.ReactNode; s: string }[] = digital ? [
+    { i: I.clock, t: 'Entrega inmediata', s: 'Dentro de tu app Glowfit' },
+    { i: I.lock, t: 'Pago 100% seguro', s: 'Tarjeta, Apple Pay, Google Pay, PayPal' },
+  ] : [
     { i: I.truck, t: SHIPPING.freeFromCents > 0 ? <>Envío gratis desde <Price cents={SHIPPING.freeFromCents} /></> : 'Envío a toda España', s: 'Pedidos a toda España' },
     { i: I.clock, t: `Entrega en ${SHIPPING.minDays}–${SHIPPING.maxDays} días`, s: 'Días laborables' },
     { i: I.lock, t: 'Pago 100% seguro', s: 'Tarjeta, Apple Pay, Google Pay, PayPal' },
